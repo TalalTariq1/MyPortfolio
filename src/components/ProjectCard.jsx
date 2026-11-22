@@ -22,7 +22,7 @@ export default function ProjectCard({ project, index }) {
         <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-gray-100 dark:bg-[#111] transition-colors duration-500">
           <img 
             src={project.image} 
-            alt={project.title} 
+            alt={project.imageAlt || project.title} 
             className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-700 ease-[0.22,1,0.36,1]"
           />
           {/* Subtle overlay gradient */}

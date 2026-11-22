@@ -54,17 +54,6 @@ export default function Hero() {
         animate="show"
         className="relative z-10 text-center w-full px-4"
       >
-        {/* Eyebrow label */}
-        <motion.div variants={variant} className="mb-8 flex justify-center">
-          <span className="inline-flex items-center gap-3 text-accent text-sm font-semibold tracking-widest uppercase">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
-            </span>
-            Available for opportunities
-          </span>
-        </motion.div>
-
         {/* Name */}
         <motion.h1
           variants={variant}
@@ -72,9 +61,9 @@ export default function Hero() {
             text-[clamp(4rem,15vw,14rem)] w-full
             text-[#0f0f0f] dark:text-[#f0f0f0]"
         >
-          TALAL
+          Talal{' '}
           <br />
-          <span className="text-accent">TARIQ</span>
+          <span className="text-accent">Tariq</span>
         </motion.h1>
 
         {/* Title */}

@@ -10,6 +10,7 @@ export const projects = [
     github: 'https://github.com/TalalTariq1/StayScape',
     live: 'https://stay-scape-zeta.vercel.app',
     image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'StayScape — MERN stack hotel booking platform with JWT authentication and admin dashboard by Talal Tariq',
   },
   {
     slug: 'jobmatch-ai',
@@ -22,6 +23,7 @@ export const projects = [
     github: 'https://github.com/TalalTariq1/JobMatchAI',
     live: 'https://job-match-ai-lilac.vercel.app',
     image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'JobMatch AI — FastAPI and React AI job application assistant for CV scoring and personalized outreach by Talal Tariq',
   },
   {
     slug: 'ai-assignment-solver',
@@ -34,6 +36,7 @@ export const projects = [
     github: 'https://github.com/TalalTariq1/Frontend-ai-assignment-solver',
     live: 'https://assignment-solver-seven.vercel.app/',
     image: 'https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'AI Assignment Solver — FastAPI and Llama 3 document solver generating formatted programming solutions by Talal Tariq',
   },
   {
     slug: 'food-delivery-app',
@@ -46,5 +49,6 @@ export const projects = [
     github: 'https://github.com/TalalTariq1/Food-Delivery-App',
     live: 'https://food-delivery-app-six-cyan.vercel.app/',
     image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Food Delivery App — Responsive React and Vite food ordering web application with menu filtering and cart management by Talal Tariq',
   },
 ]

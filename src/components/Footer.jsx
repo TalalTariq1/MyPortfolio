@@ -26,7 +26,7 @@ export default function Footer() {
         </p>
 
         {/* Quick links */}
-        <nav className="flex items-center gap-1">
+        <nav aria-label="Footer navigation" className="flex items-center gap-1">
           {NAV_LINKS.map(({ label, href }) => (
             <a
               key={label}

@@ -64,6 +64,7 @@ export default function Navbar() {
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, '#home')}
+            aria-label="Talal Tariq — Back to top"
             className="relative flex items-center justify-center w-10 h-10 rounded-xl overflow-hidden group"
           >
             {/* The rotating streak */}
@@ -78,7 +79,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
             {NAV_LINKS.map(({ label, href }) => {
               const id = href.replace('#', '')
               const isActive = activeId === id
@@ -162,7 +163,7 @@ export default function Navbar() {
             transition={{ duration: 0.2, ease: 'easeOut' }}
             className="fixed top-16 left-0 right-0 z-40 glass border-b border-gray-200/60 dark:border-white/10 shadow-lg md:hidden"
           >
-            <nav className="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1">
+            <nav aria-label="Mobile navigation" className="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1">
               {NAV_LINKS.map(({ label, href }) => {
                 const id = href.replace('#', '')
                 const isActive = activeId === id

@@ -19,7 +19,7 @@ const LINKS = [
   {
     id: 'connect-linkedin',
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/talal-tariq11/',
+    href: 'https://www.linkedin.com/in/talal-tariq11',
     icon: Linkedin,
     description: 'Connect with me',
   },
@@ -105,8 +105,8 @@ export default function Connect() {
                 key={id}
                 id={id}
                 href={href}
-                target={href.startsWith('mailto') ? '_self' : '_blank'}
-                rel="noopener noreferrer"
+                target={href.startsWith('mailto') ? undefined : '_blank'}
+                rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
                 variants={item}
                 whileHover={{ x: 10 }}
                 className="flex items-center gap-6 group w-max"
