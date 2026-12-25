@@ -31,18 +31,6 @@ export default function ProjectDetail() {
   const navigate = useNavigate()
   const project = projects.find((p) => p.slug === slug)
 
-  // #region agent log
-  useEffect(() => {
-    fetch('http://127.0.0.1:7865/ingest/a9c9caa1-2f44-4356-ad7e-3f0d8fa83502',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'fee14c'},body:JSON.stringify({sessionId:'fee14c',location:'ProjectDetail.jsx:mount',message:'ProjectDetail mounted',data:{slug,projectFound:!!project,projectTitle:project?.title??null},timestamp:Date.now(),hypothesisId:'D',runId:'pre-fix'})}).catch(()=>{});
-    const t = setTimeout(() => {
-      const root = document.querySelector('[data-debug-page-root="project-detail"]');
-      const opacity = root ? getComputedStyle(root).opacity : 'no-root';
-      fetch('http://127.0.0.1:7865/ingest/a9c9caa1-2f44-4356-ad7e-3f0d8fa83502',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'fee14c'},body:JSON.stringify({sessionId:'fee14c',location:'ProjectDetail.jsx:opacity-check',message:'Computed opacity after mount',data:{slug,opacity,rootExists:!!root},timestamp:Date.now(),hypothesisId:'B',runId:'pre-fix'})}).catch(()=>{});
-    }, 500);
-    return () => clearTimeout(t);
-  }, [slug, project]);
-  // #endregion
-
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [slug])
@@ -68,21 +56,10 @@ export default function ProjectDetail() {
 
   return (
     <motion.div
-      data-debug-page-root="project-detail"
       variants={pageVariants}
       initial="initial"
       animate="animate"
       exit="exit"
-      onAnimationStart={(definition) => {
-        // #region agent log
-        fetch('http://127.0.0.1:7865/ingest/a9c9caa1-2f44-4356-ad7e-3f0d8fa83502',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'fee14c'},body:JSON.stringify({sessionId:'fee14c',location:'ProjectDetail.jsx:onAnimationStart',message:'Page animation started',data:{definition,slug},timestamp:Date.now(),hypothesisId:'B',runId:'pre-fix'})}).catch(()=>{});
-        // #endregion
-      }}
-      onAnimationComplete={(definition) => {
-        // #region agent log
-        fetch('http://127.0.0.1:7865/ingest/a9c9caa1-2f44-4356-ad7e-3f0d8fa83502',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'fee14c'},body:JSON.stringify({sessionId:'fee14c',location:'ProjectDetail.jsx:onAnimationComplete',message:'Page animation completed',data:{definition,slug},timestamp:Date.now(),hypothesisId:'B',runId:'pre-fix'})}).catch(()=>{});
-        // #endregion
-      }}
     >
       <Navbar />
 
@@ -158,18 +135,32 @@ export default function ProjectDetail() {
 
             {/* CTA Buttons */}
             <motion.div variants={item} className="flex flex-wrap gap-4">
-              <motion.a
-                id={`github-link-${project.slug}`}
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                className="flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#0f0f0f] dark:bg-white text-white dark:text-[#0f0f0f] font-semibold text-sm hover:opacity-90 transition-opacity duration-200"
-              >
-                <Github size={16} />
-                View on GitHub
-              </motion.a>
+              {project.github ? (
+                <motion.a
+                  id={`github-link-${project.slug}`}
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#0f0f0f] dark:bg-white text-white dark:text-[#0f0f0f] font-semibold text-sm hover:opacity-90 transition-opacity duration-200"
+                >
+                  <Github size={16} />
+                  View on GitHub
+                </motion.a>
+              ) : (
+                <button
+                  id={`github-link-${project.slug}`}
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  title="Source repository is private"
+                  className="flex items-center gap-2.5 px-7 py-3.5 rounded-xl border border-gray-200 dark:border-white/15 bg-gray-100 dark:bg-white/5 text-gray-400 dark:text-gray-500 font-semibold text-sm cursor-not-allowed opacity-75"
+                >
+                  <Github size={16} />
+                  Private Repo
+                </button>
+              )}
 
               {project.live && (
                 <motion.a

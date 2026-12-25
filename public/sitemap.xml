@@ -6,17 +6,17 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.talaltariq.tech/projects/docuquery</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.talaltariq.tech/projects/stayscape</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.talaltariq.tech/projects/jobmatch-ai</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.talaltariq.tech/projects/ai-assignment-solver</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

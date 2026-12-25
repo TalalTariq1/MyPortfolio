@@ -123,8 +123,8 @@ export default function About() {
             <p>
               Over the past few years I have developed full-stack web applications,
               REST APIs, AI-powered tools, and production-ready systems using React,
-              Node.js, FastAPI, MongoDB, and Python. My projects include an AI
-              Assignment Solver powered by Large Language Models, an AI News
+              Node.js, FastAPI, MongoDB, and Python. My projects include DocuQuery,
+              a full-stack RAG document intelligence platform, an AI News
               Summarization and RAG pipeline, and StayScape, a complete hotel
               booking platform with authentication, role-based access control, and
               cloud deployment.

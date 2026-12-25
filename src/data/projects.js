@@ -1,5 +1,18 @@
 export const projects = [
   {
+    slug: 'docuquery',
+    title: 'DocuQuery',
+    cardDescription:
+      'Full-stack RAG document intelligence platform with an instant zero-signup demo, in-browser PDF/TXT previews, and grounded source citations.',
+    fullDescription:
+      'DocuQuery is a full-stack, cloud-native Retrieval-Augmented Generation (RAG) knowledge base that turns uploaded documents into an interactive Q&A assistant. Visitors can try the platform immediately through an instant zero-signup Guest Demo, inspect source documents via a native in-browser PDF/TXT reader, and verify every response with grounded source citations.\n\nUnder the hood, the retrieval pipeline runs on Qdrant Cloud using 384-dimensional cosine similarity paired with server-side Qdrant Cloud Inference (all-MiniLM-L6-v2), eliminating heavy local embedding models to keep the backend memory footprint lightweight. Uploaded documents are split into 1000-character chunks with a 250-character overlap; at query time, the engine retrieves the top-4 semantic matches, expands adjacent neighbor chunks for richer surrounding context (capped at 8 deduplicated chunks sorted chronologically), and prompts Groq (openai/gpt-oss-120b, temperature=0) to generate deterministic, citation-backed answers.\n\nFor persistence and reliable inline document previews, the backend stores raw uploaded PDF/TXT bytes alongside extracted text in Neon Serverless PostgreSQL via SQLAlchemy. Admin document ingestion is protected by JWT authentication and role-based access control (RBAC) — complete with 1-click demo credentials — while public query endpoints are guarded by a 15 requests/hour sliding-window IP rate limiter.\n\nBuilt with React 19 and Vite on the frontend, powered by a Python FastAPI backend integrating LangChain, Qdrant Cloud, Neon PostgreSQL, and the Groq API.',
+    techTags: ['React 19', 'Vite', 'Python', 'FastAPI', 'Neon PostgreSQL', 'SQLAlchemy', 'Qdrant Cloud', 'LangChain', 'Groq API', 'JWT'],
+    github: null,
+    live: 'https://docuqueryy.vercel.app/',
+    image: '/images/docuquery-thumb.png',
+    imageAlt: 'DocuQuery AI document intelligence interface showing in-browser document preview and grounded RAG Q&A with source citations',
+  },
+  {
     slug: 'stayscape',
     title: 'StayScape',
     cardDescription:
@@ -24,19 +37,6 @@ export const projects = [
     live: 'https://job-match-ai-lilac.vercel.app',
     image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80',
     imageAlt: 'JobMatch AI — FastAPI and React AI job application assistant for CV scoring and personalized outreach by Talal Tariq',
-  },
-  {
-    slug: 'ai-assignment-solver',
-    title: 'AI Assignment Solver',
-    cardDescription:
-      'Upload a .docx assignment and receive a professionally formatted Word document with AI-generated solutions in multiple programming languages within seconds.',
-    fullDescription:
-      'A full-stack AI application that transforms assignment documents into formatted programming solutions. Upload a .docx lab manual, and get a professional Word document with AI-generated code in seconds.\n\nThis project follows a Decoupled Full-Stack Architecture, separating the React UI from the heavy-lifting AI processing logic. The frontend manages the user form and file upload, utilizing a Secure Blob Download system to handle cross-origin file delivery reliably.\n\nThe backend engine is a microservice built with FastAPI and Python-Docx that parses the .docx binary data. It communicates with the Groq Llama-3.3-70B model, which is specifically tuned for high-speed technical code generation with zero conversational filler, specifically optimized for academic and laboratory tasks. The backend dynamically rebuilds a new Word document containing the solutions.',
-    techTags: ['React', 'Vite', 'Tailwind CSS', 'FastAPI', 'Python', 'Groq API', 'Llama 3', 'Python-Docx', 'Railway', 'Vercel'],
-    github: 'https://github.com/TalalTariq1/Frontend-ai-assignment-solver',
-    live: 'https://assignment-solver-seven.vercel.app/',
-    image: 'https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=1200&q=80',
-    imageAlt: 'AI Assignment Solver — FastAPI and Llama 3 document solver generating formatted programming solutions by Talal Tariq',
   },
   {
     slug: 'food-delivery-app',
